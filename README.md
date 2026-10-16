@@ -13,10 +13,10 @@
 
 Buffer overflows are one of the oldest and most instructive vulnerability classes in software security. This project walks through the complete lifecycle of one:
 
-1. **The vulnerability** — a C++ program that reads user input into a fixed-size stack buffer with no bounds checking.
-2. **The analysis** — using **Immunity Debugger** to inspect the stack, find the exact offset that overwrites the saved return address, and locate a usable `JMP ESP` instruction.
-3. **The exploit** — crafting a payload (padding + return-address overwrite + NOP sled + shellcode) that redirects execution into our own code.
-4. **The result** — the vulnerable program launches `calc.exe` instead of returning normally.
+1. **The vulnerability**:  a C++ program that reads user input into a fixed-size stack buffer with no bounds checking.
+2. **The analysis**: using **Immunity Debugger** to inspect the stack, find the exact offset that overwrites the saved return address, and locate a usable `JMP ESP` instruction.
+3. **The exploit**: crafting a payload (padding + return-address overwrite + NOP sled + shellcode) that redirects execution into our own code.
+4. **The result**: the vulnerable program launches `calc.exe` instead of returning normally.
 
 
 ---

@@ -26,7 +26,7 @@ Buffer overflows are one of the oldest and most instructive vulnerability classe
 ```cpp
 char buffer[64];
 cout << "Enter your name: ";
-gets(buffer);            // <-- no bounds checking
+gets(buffer);           
 ```
 
 The root cause is the use of **`gets()`**, a function so dangerous it was **removed from the C11 standard**. It reads input until a newline with *no way to limit length*, so any input longer than 64 bytes writes past the end of `buffer` and corrupts adjacent stack memory including the **saved return address** (EIP) that the CPU uses to know where to continue after `main()` finishes.

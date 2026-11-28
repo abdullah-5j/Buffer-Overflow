@@ -43,12 +43,14 @@ The payload written by [`src/exploit.cpp`](src/exploit.cpp) is laid out like thi
          saved EBP             return address      execution   calc.exe
 ```
 
+
 | Component | Size | Role |
 |-----------|------|------|
 | Padding (`AAAA...`) | 76 bytes | Fills the buffer up to the saved return address |
 | `JMP ESP` address | 4 bytes | Overwrites EIP; points to an instruction that jumps to the stack |
 | NOP sled (`0x90`) | 16 bytes | Gives the CPU a safe "runway" to slide into the shellcode |
 | Shellcode | ~118 bytes | Resolves `WinExec` and runs `calc.exe` |
+
 
 The offset (**76**) and the `JMP ESP` address were both found **manually in Immunity Debugger** that discovery process is the real learning of the project, and this discovery process was the core learning of the project.
 
@@ -84,10 +86,7 @@ fgets(buffer, sizeof(buffer), stdin);
 ├── README.md                  
 ├── src/
 │   ├── vulnerable.cpp         # The program with the buffer overflow
-│   └── exploit.cpp            # Builds payload.bin (padding + JMP ESP + NOP + shellcode)
-├── docs/
-│   ├── VULNERABILITY.md       # Deep-dive: why gets() breaks, stack anatomy
-│   └── LEARNINGS.md           # What we learned 
+│   └── exploit.cpp            # Builds payload.bin (padding + JMP ESP + NOP + shellcode) 
 └── LICENSE
 ```
 
